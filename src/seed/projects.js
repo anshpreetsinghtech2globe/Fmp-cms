@@ -6,8 +6,6 @@ const {
   projectsSeed,
 } = require("./projects-data");
 
-const v = (value) => ({ value });
-
 function compact(obj) {
   if (obj == null || typeof obj !== "object" || Array.isArray(obj)) return obj;
   const out = {};
@@ -34,7 +32,6 @@ function toStrapiProject(entry) {
     badge: entry.badge,
     image: entry.image,
     listImage: entry.listImage,
-    images: (entry.images || []).map(v),
     details: (entry.details || []).map((item) =>
       compact({ label: item.label, value: String(item.value) }),
     ),

@@ -3,6 +3,8 @@
 const { seedServicePages } = require("./service-pages");
 const { seedProjects } = require("./projects");
 const { seedBlog } = require("./blog");
+const { seedCloseout } = require("./closeout");
+const { seedBathroomPages } = require("./bathroom");
 
 const v = (value) => ({ value });
 const img = (url) => ({ url });
@@ -1551,6 +1553,8 @@ async function seedContent(strapi) {
   await ensureTermsOfUseContent(strapi);
   await seedServicePages(strapi);
   await seedProjects(strapi);
+  await seedCloseout(strapi);
+  await seedBathroomPages(strapi);
   await seedBlog(strapi);
   await seedSingleTypeIfEmpty(
     strapi,

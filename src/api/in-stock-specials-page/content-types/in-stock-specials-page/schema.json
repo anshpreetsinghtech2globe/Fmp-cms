@@ -1,0 +1,60 @@
+{
+  "kind": "singleType",
+  "collectionName": "in_stock_specials_pages",
+  "info": {
+    "singularName": "in-stock-specials-page",
+    "pluralName": "in-stock-specials-pages",
+    "displayName": "In Stock Specials Page",
+    "description": "Dynamic — /in-stock-specials (hero, promo, FAQ, CTA). Product grid comes from Closeout Product collection."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "title": {
+      "type": "string",
+      "default": "In Stock Specials"
+    },
+    "seoTitle": {
+      "type": "string"
+    },
+    "seoDescription": {
+      "type": "text"
+    },
+    "hero": {
+      "type": "component",
+      "repeatable": false,
+      "component": "service.hero"
+    },
+    "promoStrip": {
+      "type": "component",
+      "repeatable": false,
+      "component": "closeout.promo-strip"
+    },
+    "financeBanner": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.finance-banner"
+    },
+    "faq": {
+      "type": "component",
+      "repeatable": false,
+      "component": "home.faq"
+    },
+    "testimonials": {
+      "type": "component",
+      "repeatable": false,
+      "component": "home.testimonials"
+    },
+    "googleReviews": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.google-reviews"
+    },
+    "cta": {
+      "type": "component",
+      "repeatable": false,
+      "component": "closeout.page-cta"
+    }
+  }
+}

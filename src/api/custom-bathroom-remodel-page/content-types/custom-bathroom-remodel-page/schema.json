@@ -1,0 +1,25 @@
+{
+  "kind": "singleType",
+  "collectionName": "custom_bathroom_remodel_pages",
+  "info": {
+    "singularName": "custom-bathroom-remodel-page",
+    "pluralName": "custom-bathroom-remodel-pages",
+    "displayName": "Custom Bathroom Remodel Page",
+    "description": "Dynamic — /custom-bathroom-remodel. Edit section copy in Content (JSON). Icon keys stay fixed in code."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "seoTitle": {
+      "type": "string"
+    },
+    "seoDescription": {
+      "type": "text"
+    },
+    "content": {
+      "type": "json",
+      "required": true
+    }
+  }
+}

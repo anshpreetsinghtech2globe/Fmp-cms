@@ -1,0 +1,37 @@
+{
+  "collectionName": "components_shared_google_reviews",
+  "info": {
+    "displayName": "Google Reviews",
+    "icon": "bulletList"
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "rating": {
+      "type": "string"
+    },
+    "reviewCount": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "viewAllHref": {
+      "type": "string"
+    },
+    "writeReviewHref": {
+      "type": "string"
+    },
+    "reviews": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.google-review-item"
+    }
+  },
+  "config": {}
+}

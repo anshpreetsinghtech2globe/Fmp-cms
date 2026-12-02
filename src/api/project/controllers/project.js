@@ -8,12 +8,13 @@ module.exports = createCoreController("api::project.project", ({ strapi }) => ({
     const filters = ctx.query?.filters || {};
     const pageSize = Math.min(Number(ctx.query?.pagination?.pageSize) || 200, 500);
     const page = Math.max(Number(ctx.query?.pagination?.page) || 1, 1);
+    const sort = ctx.query?.sort || { publishedAt: "desc", id: "desc" };
 
     const entities = await strapi.documents("api::project.project").findMany({
       status: "published",
       filters,
       populate: projectPopulate,
-      sort: "title:asc",
+      sort,
       limit: pageSize,
       start: (page - 1) * pageSize,
     });

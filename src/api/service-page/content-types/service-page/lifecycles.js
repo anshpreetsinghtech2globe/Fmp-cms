@@ -7,8 +7,12 @@ module.exports = {
     const data = event.params?.data;
     if (!data) return;
 
-    // Duplicates of the EXAMPLE template must become real pages, not hidden templates.
-    if (data.slug && data.slug !== EXAMPLE_SLUG) {
+    if (data.slug === EXAMPLE_SLUG) {
+      data.isExampleTemplate = true;
+      return;
+    }
+
+    if (data.slug) {
       data.isExampleTemplate = false;
     }
   },
@@ -17,7 +21,12 @@ module.exports = {
     const data = event.params?.data;
     if (!data) return;
 
-    if (data.slug && data.slug !== EXAMPLE_SLUG) {
+    if (data.slug === EXAMPLE_SLUG) {
+      data.isExampleTemplate = true;
+      return;
+    }
+
+    if (data.slug) {
       data.isExampleTemplate = false;
     }
   },

@@ -1,0 +1,35 @@
+{
+  "collectionName": "components_closeout_page_ctas",
+  "info": {
+    "displayName": "Page CTA (In Stock)",
+    "icon": "cursor"
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "secondaryButtonText": {
+      "type": "string"
+    },
+    "secondaryButtonHref": {
+      "type": "string"
+    },
+    "buttonText": {
+      "type": "string"
+    },
+    "buttonHref": {
+      "type": "string"
+    },
+    "backgroundImage": {
+      "type": "string"
+    }
+  },
+  "config": {}
+}

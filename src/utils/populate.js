@@ -276,7 +276,6 @@ const projectPopulate = {
   cover: true,
   cardImage: true,
   gallery: true,
-  images: true,
   details: true,
 };
 
@@ -302,6 +301,44 @@ const blogPostPopulate = {
   },
 };
 
+const inStockSpecialsPagePopulate = {
+  hero: {
+    populate: {
+      breadcrumbs: true,
+      slides: {
+        populate: {
+          benefits: true,
+        },
+      },
+      formServices: true,
+    },
+  },
+  promoStrip: true,
+  financeBanner: true,
+  faq: {
+    populate: {
+      items: true,
+    },
+  },
+  testimonials: {
+    populate: {
+      items: true,
+    },
+  },
+  googleReviews: {
+    populate: {
+      reviews: true,
+    },
+  },
+  cta: true,
+};
+
+const closeoutProductPopulate = {
+  image: true,
+  tags: true,
+  collections: true,
+};
+
 module.exports = {
   homepagePopulate,
   siteSettingPopulate,
@@ -314,4 +351,6 @@ module.exports = {
   projectPopulate,
   listingPagePopulate,
   blogPostPopulate,
+  inStockSpecialsPagePopulate,
+  closeoutProductPopulate,
 };

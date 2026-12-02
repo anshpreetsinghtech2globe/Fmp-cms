@@ -78,6 +78,39 @@ export interface BlogBlock extends Struct.ComponentSchema {
   };
 }
 
+export interface CloseoutPageCta extends Struct.ComponentSchema {
+  collectionName: 'components_closeout_page_ctas';
+  info: {
+    displayName: 'Page CTA (In Stock)';
+    icon: 'cursor';
+  };
+  attributes: {
+    backgroundImage: Schema.Attribute.String;
+    buttonHref: Schema.Attribute.String;
+    buttonText: Schema.Attribute.String;
+    description: Schema.Attribute.Text;
+    eyebrow: Schema.Attribute.String;
+    secondaryButtonHref: Schema.Attribute.String;
+    secondaryButtonText: Schema.Attribute.String;
+    title: Schema.Attribute.String;
+  };
+}
+
+export interface CloseoutPromoStrip extends Struct.ComponentSchema {
+  collectionName: 'components_closeout_promo_strips';
+  info: {
+    displayName: 'Promo Strip';
+    icon: 'gift';
+  };
+  attributes: {
+    emoji: Schema.Attribute.String & Schema.Attribute.DefaultTo<'\uD83C\uDF81'>;
+    textBefore: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'FREE Quarter Round'>;
+    textHighlight: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'with any LVP purchase'>;
+  };
+}
+
 export interface ContactDetails extends Struct.ComponentSchema {
   collectionName: 'components_contact_details';
   info: {
@@ -809,6 +842,47 @@ export interface SharedFinanceBanner extends Struct.ComponentSchema {
   };
 }
 
+export interface SharedGoogleReviewItem extends Struct.ComponentSchema {
+  collectionName: 'components_shared_google_review_items';
+  info: {
+    displayName: 'Google Review Item';
+    icon: 'bulletList';
+  };
+  attributes: {
+    author: Schema.Attribute.String & Schema.Attribute.Required;
+    avatarColor: Schema.Attribute.String;
+    date: Schema.Attribute.String;
+    rating: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          max: 5;
+          min: 1;
+        },
+        number
+      > &
+      Schema.Attribute.DefaultTo<5>;
+    text: Schema.Attribute.Text & Schema.Attribute.Required;
+  };
+}
+
+export interface SharedGoogleReviews extends Struct.ComponentSchema {
+  collectionName: 'components_shared_google_reviews';
+  info: {
+    displayName: 'Google Reviews';
+    icon: 'bulletList';
+  };
+  attributes: {
+    description: Schema.Attribute.Text;
+    eyebrow: Schema.Attribute.String;
+    rating: Schema.Attribute.String;
+    reviewCount: Schema.Attribute.String;
+    reviews: Schema.Attribute.Component<'shared.google-review-item', true>;
+    title: Schema.Attribute.String;
+    viewAllHref: Schema.Attribute.String;
+    writeReviewHref: Schema.Attribute.String;
+  };
+}
+
 export interface SharedIconCard extends Struct.ComponentSchema {
   collectionName: 'components_shared_icon_cards';
   info: {
@@ -1126,6 +1200,8 @@ declare module '@strapi/strapi' {
       'about.highlights': AboutHighlights;
       'about.intro': AboutIntro;
       'blog.block': BlogBlock;
+      'closeout.page-cta': CloseoutPageCta;
+      'closeout.promo-strip': CloseoutPromoStrip;
       'contact.details': ContactDetails;
       'contact.form': ContactForm;
       'contact.hero': ContactHero;
@@ -1176,6 +1252,8 @@ declare module '@strapi/strapi' {
       'shared.cta-link': SharedCtaLink;
       'shared.faq-item': SharedFaqItem;
       'shared.finance-banner': SharedFinanceBanner;
+      'shared.google-review-item': SharedGoogleReviewItem;
+      'shared.google-reviews': SharedGoogleReviews;
       'shared.icon-card': SharedIconCard;
       'shared.image-path': SharedImagePath;
       'shared.link': SharedLink;

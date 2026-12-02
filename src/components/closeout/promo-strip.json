@@ -1,0 +1,23 @@
+{
+  "collectionName": "components_closeout_promo_strips",
+  "info": {
+    "displayName": "Promo Strip",
+    "icon": "gift"
+  },
+  "options": {},
+  "attributes": {
+    "emoji": {
+      "type": "string",
+      "default": "🎁"
+    },
+    "textBefore": {
+      "type": "string",
+      "default": "FREE Quarter Round"
+    },
+    "textHighlight": {
+      "type": "string",
+      "default": "with any LVP purchase"
+    }
+  },
+  "config": {}
+}

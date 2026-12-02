@@ -1,0 +1,25 @@
+{
+  "kind": "singleType",
+  "collectionName": "bathroom_gallery_pages",
+  "info": {
+    "singularName": "bathroom-gallery-page",
+    "pluralName": "bathroom-gallery-pages",
+    "displayName": "Bathroom Gallery Page",
+    "description": "Dynamic — /bathroom-gallery. Edit hero, gallery images, and CTA in Content (JSON)."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "seoTitle": {
+      "type": "string"
+    },
+    "seoDescription": {
+      "type": "text"
+    },
+    "content": {
+      "type": "json",
+      "required": true
+    }
+  }
+}

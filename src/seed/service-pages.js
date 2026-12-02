@@ -198,6 +198,7 @@ function toStrapiServicePage(entry) {
   return compact({
     title: entry.title,
     slug: entry.slug,
+    isExampleTemplate: false,
     seoTitle: entry.seoTitle,
     seoDescription: entry.seoDescription,
     processTitle: entry.processTitle,
@@ -244,6 +245,31 @@ async function seedServicePages(strapi) {
   }
 
   await seedExampleServicePage(strapi);
+  await backfillServicePageTemplateFlags(strapi);
+}
+
+/** Existing DB rows may have null isExampleTemplate and were excluded from the public API. */
+async function backfillServicePageTemplateFlags(strapi) {
+  const EXAMPLE_SLUG = "example-service-page";
+  const pages = await strapi.documents("api::service-page.service-page").findMany({
+    filters: { slug: { $ne: EXAMPLE_SLUG } },
+  });
+
+  let updated = 0;
+  for (const page of pages) {
+    if (page.isExampleTemplate === true) continue;
+    if (page.isExampleTemplate === false) continue;
+
+    await strapi.documents("api::service-page.service-page").update({
+      documentId: page.documentId,
+      data: { isExampleTemplate: false },
+    });
+    updated += 1;
+  }
+
+  if (updated > 0) {
+    strapi.log.info(`[seed] Set isExampleTemplate=false on ${updated} service page(s)`);
+  }
 }
 
 /** Full sample entry for non-tech editors to Duplicate (kept as draft, not on the public site). */

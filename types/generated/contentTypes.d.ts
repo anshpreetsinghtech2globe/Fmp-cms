@@ -520,6 +520,38 @@ export interface ApiAuthorAuthor extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiBathroomGalleryPageBathroomGalleryPage
+  extends Struct.SingleTypeSchema {
+  collectionName: 'bathroom_gallery_pages';
+  info: {
+    description: 'Dynamic \u2014 /bathroom-gallery. Edit hero, gallery images, and CTA in Content (JSON).';
+    displayName: 'Bathroom Gallery Page';
+    pluralName: 'bathroom-gallery-pages';
+    singularName: 'bathroom-gallery-page';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    content: Schema.Attribute.JSON & Schema.Attribute.Required;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::bathroom-gallery-page.bathroom-gallery-page'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    seoDescription: Schema.Attribute.Text;
+    seoTitle: Schema.Attribute.String;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiBlogPageBlogPage extends Struct.SingleTypeSchema {
   collectionName: 'blog_pages';
   info: {
@@ -609,6 +641,91 @@ export interface ApiBlogPostBlogPost extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiCloseoutCollectionCloseoutCollection
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'closeout_collections';
+  info: {
+    description: 'Filter tabs on /in-stock-specials (e.g. 20 Mil LVP, Laminate). Products link here via relation.';
+    displayName: 'Closeout Collection';
+    pluralName: 'closeout-collections';
+    singularName: 'closeout-collection';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    badge: Schema.Attribute.String;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    description: Schema.Attribute.Text;
+    eyebrow: Schema.Attribute.String;
+    filterLabel: Schema.Attribute.String;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::closeout-collection.closeout-collection'
+    > &
+      Schema.Attribute.Private;
+    products: Schema.Attribute.Relation<
+      'manyToMany',
+      'api::closeout-product.closeout-product'
+    >;
+    publishedAt: Schema.Attribute.DateTime;
+    slug: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.Unique;
+    sortOrder: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<0>;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    urgent: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+  };
+}
+
+export interface ApiCloseoutProductCloseoutProduct
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'closeout_products';
+  info: {
+    description: 'In-stock closeout flooring cards. Stock SF comes from Google Sheet \u2014 set Stock name to match the sheet row. Upload Image or use Legacy image URL.';
+    displayName: 'Closeout Product';
+    pluralName: 'closeout-products';
+    singularName: 'closeout-product';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    collections: Schema.Attribute.Relation<
+      'manyToMany',
+      'api::closeout-collection.closeout-collection'
+    >;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    detailHref: Schema.Attribute.String;
+    image: Schema.Attribute.Media<'images'>;
+    legacyImageUrl: Schema.Attribute.String;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::closeout-product.closeout-product'
+    > &
+      Schema.Attribute.Private;
+    name: Schema.Attribute.String & Schema.Attribute.Required;
+    publishedAt: Schema.Attribute.DateTime;
+    slug: Schema.Attribute.UID<'name'> & Schema.Attribute.Required;
+    sortOrder: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<0>;
+    specs: Schema.Attribute.Text;
+    stockName: Schema.Attribute.String;
+    tags: Schema.Attribute.Component<'shared.string-item', true>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiCommercialPageCommercialPage
   extends Struct.SingleTypeSchema {
   collectionName: 'commercial_pages';
@@ -679,6 +796,38 @@ export interface ApiContactContact extends Struct.SingleTypeSchema {
   };
 }
 
+export interface ApiCustomBathroomRemodelPageCustomBathroomRemodelPage
+  extends Struct.SingleTypeSchema {
+  collectionName: 'custom_bathroom_remodel_pages';
+  info: {
+    description: 'Dynamic \u2014 /custom-bathroom-remodel. Edit section copy in Content (JSON). Icon keys stay fixed in code.';
+    displayName: 'Custom Bathroom Remodel Page';
+    pluralName: 'custom-bathroom-remodel-pages';
+    singularName: 'custom-bathroom-remodel-page';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    content: Schema.Attribute.JSON & Schema.Attribute.Required;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::custom-bathroom-remodel-page.custom-bathroom-remodel-page'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    seoDescription: Schema.Attribute.Text;
+    seoTitle: Schema.Attribute.String;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiHomepageHomepage extends Struct.SingleTypeSchema {
   collectionName: 'homepages';
   info: {
@@ -737,6 +886,46 @@ export interface ApiHomepageHomepage extends Struct.SingleTypeSchema {
   };
 }
 
+export interface ApiInStockSpecialsPageInStockSpecialsPage
+  extends Struct.SingleTypeSchema {
+  collectionName: 'in_stock_specials_pages';
+  info: {
+    description: 'Dynamic \u2014 /in-stock-specials (hero, promo, FAQ, CTA). Product grid comes from Closeout Product collection.';
+    displayName: 'In Stock Specials Page';
+    pluralName: 'in-stock-specials-pages';
+    singularName: 'in-stock-specials-page';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    cta: Schema.Attribute.Component<'closeout.page-cta', false>;
+    faq: Schema.Attribute.Component<'home.faq', false>;
+    financeBanner: Schema.Attribute.Component<'shared.finance-banner', false>;
+    googleReviews: Schema.Attribute.Component<'shared.google-reviews', false>;
+    hero: Schema.Attribute.Component<'service.hero', false>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::in-stock-specials-page.in-stock-specials-page'
+    > &
+      Schema.Attribute.Private;
+    promoStrip: Schema.Attribute.Component<'closeout.promo-strip', false>;
+    publishedAt: Schema.Attribute.DateTime;
+    seoDescription: Schema.Attribute.Text;
+    seoTitle: Schema.Attribute.String;
+    testimonials: Schema.Attribute.Component<'home.testimonials', false>;
+    title: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'In Stock Specials'>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiLeadLead extends Struct.CollectionTypeSchema {
   collectionName: 'leads';
   info: {
@@ -770,6 +959,38 @@ export interface ApiLeadLead extends Struct.CollectionTypeSchema {
       Schema.Attribute.DefaultTo<'hero'>;
     status: Schema.Attribute.Enumeration<['new', 'contacted', 'closed']> &
       Schema.Attribute.DefaultTo<'new'>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiOneDayShowerRemodelPageOneDayShowerRemodelPage
+  extends Struct.SingleTypeSchema {
+  collectionName: 'one_day_shower_remodel_pages';
+  info: {
+    description: 'Dynamic \u2014 /one-day-shower-remodel. Edit hero, benefits, pattern spotlights in Content (JSON).';
+    displayName: 'One-Day Shower Remodel Page';
+    pluralName: 'one-day-shower-remodel-pages';
+    singularName: 'one-day-shower-remodel-page';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    content: Schema.Attribute.JSON & Schema.Attribute.Required;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::one-day-shower-remodel-page.one-day-shower-remodel-page'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    seoDescription: Schema.Attribute.Text;
+    seoTitle: Schema.Attribute.String;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -813,7 +1034,7 @@ export interface ApiPrivacyPolicyPrivacyPolicy extends Struct.SingleTypeSchema {
 export interface ApiProjectProject extends Struct.CollectionTypeSchema {
   collectionName: 'projects';
   info: {
-    description: 'For new projects: upload Cover (card/main photo) and Gallery images from Media Library. Choose type \u2192 Publish \u2192 live on /commercial or /residential.';
+    description: 'Upload Cover for new projects (required to publish unless legacy image paths exist). Card image is optional (listing thumbnail; defaults to Cover). Gallery optional. Hidden image/listImage are legacy URL fallbacks for seeded projects until Cover is uploaded.';
     displayName: 'Project (Dynamic)';
     pluralName: 'projects';
     singularName: 'project';
@@ -832,12 +1053,6 @@ export interface ApiProjectProject extends Struct.CollectionTypeSchema {
     details: Schema.Attribute.Component<'project.detail-item', true>;
     gallery: Schema.Attribute.Media<'images', true>;
     image: Schema.Attribute.String &
-      Schema.Attribute.SetPluginOptions<{
-        'content-manager': {
-          visible: false;
-        };
-      }>;
-    images: Schema.Attribute.Component<'shared.string-item', true> &
       Schema.Attribute.SetPluginOptions<{
         'content-manager': {
           visible: false;
@@ -1579,12 +1794,18 @@ declare module '@strapi/strapi' {
       'admin::user': AdminUser;
       'api::about.about': ApiAboutAbout;
       'api::author.author': ApiAuthorAuthor;
+      'api::bathroom-gallery-page.bathroom-gallery-page': ApiBathroomGalleryPageBathroomGalleryPage;
       'api::blog-page.blog-page': ApiBlogPageBlogPage;
       'api::blog-post.blog-post': ApiBlogPostBlogPost;
+      'api::closeout-collection.closeout-collection': ApiCloseoutCollectionCloseoutCollection;
+      'api::closeout-product.closeout-product': ApiCloseoutProductCloseoutProduct;
       'api::commercial-page.commercial-page': ApiCommercialPageCommercialPage;
       'api::contact.contact': ApiContactContact;
+      'api::custom-bathroom-remodel-page.custom-bathroom-remodel-page': ApiCustomBathroomRemodelPageCustomBathroomRemodelPage;
       'api::homepage.homepage': ApiHomepageHomepage;
+      'api::in-stock-specials-page.in-stock-specials-page': ApiInStockSpecialsPageInStockSpecialsPage;
       'api::lead.lead': ApiLeadLead;
+      'api::one-day-shower-remodel-page.one-day-shower-remodel-page': ApiOneDayShowerRemodelPageOneDayShowerRemodelPage;
       'api::privacy-policy.privacy-policy': ApiPrivacyPolicyPrivacyPolicy;
       'api::project.project': ApiProjectProject;
       'api::residential-page.residential-page': ApiResidentialPageResidentialPage;

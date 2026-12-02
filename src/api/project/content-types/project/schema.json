@@ -5,7 +5,7 @@
     "singularName": "project",
     "pluralName": "projects",
     "displayName": "Project (Dynamic)",
-    "description": "For new projects: upload Cover (card/main photo) and Gallery images from Media Library. Choose type → Publish → live on /commercial or /residential."
+    "description": "Upload Cover for new projects (required to publish unless legacy image paths exist). Card image is optional (listing thumbnail; defaults to Cover). Gallery optional. Hidden image/listImage are legacy URL fallbacks for seeded projects until Cover is uploaded."
   },
   "options": {
     "draftAndPublish": true
@@ -53,6 +53,17 @@
       "required": false,
       "allowedTypes": ["images"]
     },
+    "details": {
+      "type": "component",
+      "repeatable": true,
+      "component": "project.detail-item"
+    },
+    "seoTitle": {
+      "type": "string"
+    },
+    "seoDescription": {
+      "type": "text"
+    },
     "image": {
       "type": "string",
       "pluginOptions": {
@@ -68,27 +79,6 @@
           "visible": false
         }
       }
-    },
-    "images": {
-      "type": "component",
-      "repeatable": true,
-      "component": "shared.string-item",
-      "pluginOptions": {
-        "content-manager": {
-          "visible": false
-        }
-      }
-    },
-    "details": {
-      "type": "component",
-      "repeatable": true,
-      "component": "project.detail-item"
-    },
-    "seoTitle": {
-      "type": "string"
-    },
-    "seoDescription": {
-      "type": "text"
     }
   }
 }

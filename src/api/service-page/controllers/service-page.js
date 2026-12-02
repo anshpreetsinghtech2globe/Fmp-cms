@@ -5,12 +5,19 @@ const { servicePagePopulate } = require("../../../utils/populate");
 
 const EXAMPLE_SLUG = "example-service-page";
 
+/** Hide only rows explicitly marked as the EXAMPLE template (null/undefined are public pages). */
+function isPublicServicePageFilter() {
+  return {
+    $or: [
+      { isExampleTemplate: { $eq: false } },
+      { isExampleTemplate: { $null: true } },
+    ],
+  };
+}
+
 function excludeExampleFilters(filters = {}) {
   const notExample = {
-    $and: [
-      { slug: { $ne: EXAMPLE_SLUG } },
-      { isExampleTemplate: { $ne: true } },
-    ],
+    $and: [{ slug: { $ne: EXAMPLE_SLUG } }, isPublicServicePageFilter()],
   };
 
   if (!filters || Object.keys(filters).length === 0) {
@@ -48,7 +55,7 @@ module.exports = createCoreController("api::service-page.service-page", ({ strap
         $and: [
           { $or: [{ documentId: id }, { slug: id }] },
           { slug: { $ne: EXAMPLE_SLUG } },
-          { isExampleTemplate: { $ne: true } },
+          isPublicServicePageFilter(),
         ],
       },
       populate: servicePagePopulate,

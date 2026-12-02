@@ -1,0 +1,25 @@
+{
+  "kind": "singleType",
+  "collectionName": "one_day_shower_remodel_pages",
+  "info": {
+    "singularName": "one-day-shower-remodel-page",
+    "pluralName": "one-day-shower-remodel-pages",
+    "displayName": "One-Day Shower Remodel Page",
+    "description": "Dynamic — /one-day-shower-remodel. Edit hero, benefits, pattern spotlights in Content (JSON)."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "seoTitle": {
+      "type": "string"
+    },
+    "seoDescription": {
+      "type": "text"
+    },
+    "content": {
+      "type": "json",
+      "required": true
+    }
+  }
+}

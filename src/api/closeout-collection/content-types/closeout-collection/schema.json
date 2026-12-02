@@ -1,0 +1,50 @@
+{
+  "kind": "collectionType",
+  "collectionName": "closeout_collections",
+  "info": {
+    "singularName": "closeout-collection",
+    "pluralName": "closeout-collections",
+    "displayName": "Closeout Collection",
+    "description": "Filter tabs on /in-stock-specials (e.g. 20 Mil LVP, Laminate). Products link here via relation."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "slug": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "eyebrow": {
+      "type": "string"
+    },
+    "filterLabel": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "badge": {
+      "type": "string"
+    },
+    "urgent": {
+      "type": "boolean",
+      "default": false
+    },
+    "sortOrder": {
+      "type": "integer",
+      "default": 0
+    },
+    "products": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::closeout-product.closeout-product",
+      "mappedBy": "collections"
+    }
+  }
+}
