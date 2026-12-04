@@ -114,6 +114,15 @@
       "type": "component",
       "repeatable": false,
       "component": "home.cta"
+    },
+    "flooringWindow": {
+      "type": "json"
+    },
+    "categoryCards": {
+      "type": "json"
+    },
+    "featuredProjects": {
+      "type": "json"
     }
   }
 }

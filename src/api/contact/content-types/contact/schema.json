@@ -5,7 +5,7 @@
     "singularName": "contact",
     "pluralName": "contacts",
     "displayName": "Contact (Dynamic)",
-    "description": "Dynamic — Contact Us page-only content (map stays in code)"
+    "description": "Matches live /contact-us: hero, contact details, form title+description. Map and LeadConnector form stay in code."
   },
   "options": {
     "draftAndPublish": true

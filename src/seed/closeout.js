@@ -1,6 +1,8 @@
 "use strict";
 
 const { closeoutCollections, closeoutProducts } = require("./closeout-products-data");
+const closeoutProductDetails = require("./closeout-product-details-data");
+const { upsertSingleType, upsertBySlug } = require("./upsert");
 
 const v = (value) => ({ value });
 
@@ -401,7 +403,69 @@ async function seedCloseout(strapi) {
   strapi.log.info(`[seed] Closeout products created=${productsCreated} skipped=${productsSkipped}`);
 }
 
+/** Master B: in-stock page + collections + products from closeout-products-data.js */
+async function syncCloseoutFromMasterB(strapi) {
+  await upsertSingleType(
+    strapi,
+    "api::in-stock-specials-page.in-stock-specials-page",
+    mapPageData(inStockSpecialsPageSeed),
+    "In Stock Specials Page",
+  );
+
+  const collectionSlugToDocId = {};
+
+  for (let i = 0; i < closeoutCollections.length; i += 1) {
+    const entry = closeoutCollections[i];
+    const slug = entry.id;
+    const data = compact({
+      title: entry.title,
+      slug,
+      eyebrow: entry.eyebrow,
+      filterLabel: entry.filterLabel,
+      description: entry.description,
+      badge: entry.badge,
+      urgent: Boolean(entry.urgent),
+      sortOrder: i,
+    });
+
+    const documentId = await upsertBySlug(
+      strapi,
+      "api::closeout-collection.closeout-collection",
+      slug,
+      data,
+      "Closeout collection",
+    );
+    collectionSlugToDocId[slug] = documentId;
+  }
+
+  for (let i = 0; i < closeoutProducts.length; i += 1) {
+    const entry = closeoutProducts[i];
+    const slug = entry.id;
+    const collectionIds = (entry.collections || [])
+      .map((collSlug) => collectionSlugToDocId[collSlug])
+      .filter(Boolean);
+
+    const data = compact({
+      name: entry.name,
+      slug,
+      specs: entry.specs,
+      tags: (entry.tags || []).map(v),
+      legacyImageUrl: entry.image,
+      stockName: entry.name,
+      detailHref: entry.detailHref,
+      detailContent: closeoutProductDetails[slug] || null,
+      sortOrder: i,
+      collections: collectionIds,
+    });
+
+    await upsertBySlug(strapi, "api::closeout-product.closeout-product", slug, data, "Closeout product");
+  }
+
+  strapi.log.info("[sync-master-b] Closeout page, collections, and products synced");
+}
+
 module.exports = {
   seedCloseout,
   inStockSpecialsPageSeed,
+  syncCloseoutFromMasterB,
 };

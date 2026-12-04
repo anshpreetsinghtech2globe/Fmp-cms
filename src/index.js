@@ -1,6 +1,7 @@
 "use strict";
 
 const { seedContent } = require("./seed/content");
+const { syncMasterB } = require("./seed/sync-master-b");
 
 const PROJECT_CM_CONFIG_VERSION = 3;
 const PROJECT_UID = "api::project.project";
@@ -116,7 +117,11 @@ module.exports = {
     });
 
     try {
-      await seedContent(strapi);
+      if (process.env.FORCE_MASTER_B_SYNC === "true") {
+        await syncMasterB(strapi);
+      } else {
+        await seedContent(strapi);
+      }
     } catch (error) {
       strapi.log.error(`[seed] Failed: ${error.message}`);
       if (error.details) {

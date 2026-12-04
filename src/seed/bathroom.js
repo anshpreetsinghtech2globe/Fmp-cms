@@ -1,6 +1,7 @@
 "use strict";
 
 const { custom, oneDay, gallery } = require("./bathroom-pages-data");
+const { upsertSingleType } = require("./upsert");
 
 function toSeedPayload(page) {
   const { seoTitle, seoDescription, ...content } = page;
@@ -42,4 +43,25 @@ async function seedBathroomPages(strapi) {
   );
 }
 
-module.exports = { seedBathroomPages };
+async function syncBathroomPagesFromMasterB(strapi) {
+  await upsertSingleType(
+    strapi,
+    "api::custom-bathroom-remodel-page.custom-bathroom-remodel-page",
+    toSeedPayload(custom),
+    "Custom Bathroom Remodel Page",
+  );
+  await upsertSingleType(
+    strapi,
+    "api::one-day-shower-remodel-page.one-day-shower-remodel-page",
+    toSeedPayload(oneDay),
+    "One-Day Shower Remodel Page",
+  );
+  await upsertSingleType(
+    strapi,
+    "api::bathroom-gallery-page.bathroom-gallery-page",
+    toSeedPayload(gallery),
+    "Bathroom Gallery Page",
+  );
+}
+
+module.exports = { seedBathroomPages, syncBathroomPagesFromMasterB };

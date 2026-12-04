@@ -218,6 +218,28 @@ function toStrapiServicePage(entry) {
   });
 }
 
+async function upsertServicePage(strapi, entry) {
+  const data = toStrapiServicePage(entry);
+  const existing = await strapi.documents("api::service-page.service-page").findFirst({
+    filters: { slug: entry.slug },
+  });
+
+  if (existing?.documentId) {
+    await strapi.documents("api::service-page.service-page").update({
+      documentId: existing.documentId,
+      data,
+      status: "published",
+    });
+    return "updated";
+  }
+
+  await strapi.documents("api::service-page.service-page").create({
+    data,
+    status: "published",
+  });
+  return "created";
+}
+
 async function seedServicePages(strapi) {
   for (const entry of servicePagesSeed) {
     const existing = await strapi.documents("api::service-page.service-page").findFirst({
@@ -246,6 +268,28 @@ async function seedServicePages(strapi) {
 
   await seedExampleServicePage(strapi);
   await backfillServicePageTemplateFlags(strapi);
+}
+
+/** Master B: replace all service pages from service-pages-data.js (site fallbacks). */
+async function syncServicePagesFromMasterB(strapi) {
+  let created = 0;
+  let updated = 0;
+
+  for (const entry of servicePagesSeed) {
+    try {
+      const result = await upsertServicePage(strapi, entry);
+      if (result === "created") created += 1;
+      else updated += 1;
+    } catch (error) {
+      strapi.log.error(`[sync-master-b] Service Page "${entry.slug}" failed: ${error.message}`);
+      throw error;
+    }
+  }
+
+  await backfillServicePageTemplateFlags(strapi);
+  strapi.log.info(
+    `[sync-master-b] Service pages created=${created} updated=${updated} (example template unchanged)`,
+  );
 }
 
 /** Existing DB rows may have null isExampleTemplate and were excluded from the public API. */
@@ -325,4 +369,5 @@ module.exports = {
   toStrapiServicePage,
   seedServicePages,
   seedExampleServicePage,
+  syncServicePagesFromMasterB,
 };

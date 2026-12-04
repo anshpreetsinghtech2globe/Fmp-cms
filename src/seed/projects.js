@@ -5,6 +5,7 @@ const {
   residentialPageSeed,
   projectsSeed,
 } = require("./projects-data");
+const { upsertSingleType } = require("./upsert");
 
 function compact(obj) {
   if (obj == null || typeof obj !== "object" || Array.isArray(obj)) return obj;
@@ -99,10 +100,54 @@ async function seedProjects(strapi) {
   strapi.log.info(`[seed] Projects created=${created} skipped=${skipped}`);
 }
 
+/** Master B: commercial/residential landing + all projects from projects-data.js */
+async function syncProjectsFromMasterB(strapi) {
+  await upsertSingleType(
+    strapi,
+    "api::commercial-page.commercial-page",
+    commercialPageSeed,
+    "Commercial Page",
+  );
+  await upsertSingleType(
+    strapi,
+    "api::residential-page.residential-page",
+    residentialPageSeed,
+    "Residential Page",
+  );
+
+  let created = 0;
+  let updated = 0;
+
+  for (const entry of projectsSeed) {
+    const data = toStrapiProject(entry);
+    const existing = await strapi.documents("api::project.project").findFirst({
+      filters: { slug: entry.slug },
+    });
+
+    if (existing?.documentId) {
+      await strapi.documents("api::project.project").update({
+        documentId: existing.documentId,
+        data,
+        status: "published",
+      });
+      updated += 1;
+    } else {
+      await strapi.documents("api::project.project").create({
+        data,
+        status: "published",
+      });
+      created += 1;
+    }
+  }
+
+  strapi.log.info(`[sync-master-b] Projects created=${created} updated=${updated}`);
+}
+
 module.exports = {
   commercialPageSeed,
   residentialPageSeed,
   projectsSeed,
   toStrapiProject,
   seedProjects,
+  syncProjectsFromMasterB,
 };

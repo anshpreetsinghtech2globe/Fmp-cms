@@ -43,6 +43,10 @@
     "detailHref": {
       "type": "string"
     },
+    "detailContent": {
+      "type": "json",
+      "required": false
+    },
     "sortOrder": {
       "type": "integer",
       "default": 0

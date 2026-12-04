@@ -2,6 +2,7 @@
 
 const { posts: postsMeta } = require("./blog-posts-meta");
 const { importWpBlogPosts } = require("./import-wp-blog");
+const { upsertSingleType, upsertBySlug } = require("./upsert");
 
 const v = (value) => ({ value });
 
@@ -254,9 +255,17 @@ async function seedBlog(strapi) {
   }
 }
 
+/** Master B: blog listing page + default author (does not re-import all posts). */
+async function syncBlogBasicsFromMasterB(strapi) {
+  await upsertSingleType(strapi, "api::blog-page.blog-page", blogPageSeed, "Blog Page");
+  await upsertBySlug(strapi, "api::author.author", authorSeed.slug, authorSeed, "Blog author");
+  strapi.log.info("[sync-master-b] Blog page and author synced (blog posts unchanged)");
+}
+
 module.exports = {
   seedBlog,
   blogPageSeed,
   authorSeed,
   soundResistantBlocks,
+  syncBlogBasicsFromMasterB,
 };

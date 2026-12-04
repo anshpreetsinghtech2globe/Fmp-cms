@@ -129,14 +129,12 @@ export interface ContactDetails extends Struct.ComponentSchema {
 export interface ContactForm extends Struct.ComponentSchema {
   collectionName: 'components_contact_forms';
   info: {
+    description: 'Live site: section title + intro only (LeadConnector iframe is in code)';
     displayName: 'Contact Form';
     icon: 'envelop';
   };
   attributes: {
-    buttonText: Schema.Attribute.String;
     description: Schema.Attribute.Text;
-    services: Schema.Attribute.Component<'shared.string-item', true>;
-    smsConsentText: Schema.Attribute.Text;
     title: Schema.Attribute.String;
   };
 }

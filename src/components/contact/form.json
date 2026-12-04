@@ -2,6 +2,7 @@
   "collectionName": "components_contact_forms",
   "info": {
     "displayName": "Contact Form",
+    "description": "Live site: section title + intro only (LeadConnector iframe is in code)",
     "icon": "envelop"
   },
   "options": {},
@@ -11,17 +12,6 @@
     },
     "description": {
       "type": "text"
-    },
-    "buttonText": {
-      "type": "string"
-    },
-    "smsConsentText": {
-      "type": "text"
-    },
-    "services": {
-      "type": "component",
-      "repeatable": true,
-      "component": "shared.string-item"
     }
   },
   "config": {}

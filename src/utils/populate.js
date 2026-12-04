@@ -174,11 +174,7 @@ const aboutPopulate = {
 const contactPopulate = {
   hero: true,
   details: true,
-  form: {
-    populate: {
-      services: true,
-    },
-  },
+  form: true,
 };
 
 const privacyPolicyPopulate = {

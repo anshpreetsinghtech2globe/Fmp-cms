@@ -704,6 +704,7 @@ export interface ApiCloseoutProductCloseoutProduct
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    detailContent: Schema.Attribute.JSON;
     detailHref: Schema.Attribute.String;
     image: Schema.Attribute.Media<'images'>;
     legacyImageUrl: Schema.Attribute.String;
@@ -765,7 +766,7 @@ export interface ApiCommercialPageCommercialPage
 export interface ApiContactContact extends Struct.SingleTypeSchema {
   collectionName: 'contacts';
   info: {
-    description: 'Dynamic \u2014 Contact Us page-only content (map stays in code)';
+    description: 'Matches live /contact-us: hero, contact details, form title+description. Map and LeadConnector form stay in code.';
     displayName: 'Contact (Dynamic)';
     pluralName: 'contacts';
     singularName: 'contact';
@@ -842,6 +843,7 @@ export interface ApiHomepageHomepage extends Struct.SingleTypeSchema {
   attributes: {
     beforeAfter: Schema.Attribute.Component<'home.before-after', false>;
     brands: Schema.Attribute.Component<'home.brands', false>;
+    categoryCards: Schema.Attribute.JSON;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -855,8 +857,10 @@ export interface ApiHomepageHomepage extends Struct.SingleTypeSchema {
       false
     >;
     faq: Schema.Attribute.Component<'home.faq', false>;
+    featuredProjects: Schema.Attribute.JSON;
     features: Schema.Attribute.Component<'home.features', false>;
     federal: Schema.Attribute.Component<'home.federal', false>;
+    flooringWindow: Schema.Attribute.JSON;
     founder: Schema.Attribute.Component<'home.founder', false>;
     hero: Schema.Attribute.Component<'home.hero', false>;
     howWeManageProjects: Schema.Attribute.Component<
