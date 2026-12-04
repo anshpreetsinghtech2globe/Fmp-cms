@@ -29,6 +29,10 @@
       "type": "component",
       "repeatable": false,
       "component": "site.areas-we-serve"
+    },
+    "layoutContent": {
+      "type": "json",
+      "required": false
     }
   }
 }

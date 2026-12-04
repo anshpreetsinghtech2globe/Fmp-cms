@@ -55,6 +55,10 @@
       "type": "component",
       "repeatable": false,
       "component": "closeout.page-cta"
+    },
+    "pageContent": {
+      "type": "json",
+      "required": false
     }
   }
 }

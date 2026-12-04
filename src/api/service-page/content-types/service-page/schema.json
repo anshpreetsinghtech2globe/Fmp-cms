@@ -101,6 +101,10 @@
       "type": "component",
       "repeatable": false,
       "component": "home.cta"
+    },
+    "pageContent": {
+      "type": "json",
+      "required": false
     }
   }
 }

@@ -1,0 +1,65 @@
+{
+  "description": "Field mapping for scripts/seed-30782f9.js. Content values come from content.json (exported from the fmp-flooring 30782f9 design data). Mode 'overwrite' replaces the field with the 30782f9 value; 'merge-details' keeps CMS-only detail labels (e.g. Estimate Budget) after the 30782f9 rows.",
+  "protectedUids": [
+    "api::blog-post.blog-post",
+    "api::blog-page.blog-page",
+    "api::author.author",
+    "api::lead.lead",
+    "plugin::users-permissions.user",
+    "plugin::users-permissions.role",
+    "admin::user",
+    "admin::role",
+    "admin::api-token",
+    "admin::transfer-token"
+  ],
+  "groups": {
+    "singles": {
+      "source": "content.singles",
+      "fields": {
+        "api::homepage.homepage": ["pageContent", "seoTitle", "seoDescription"],
+        "api::about.about": ["pageContent", "seoTitle", "seoDescription"],
+        "api::educational-videos-page.educational-videos-page": ["title", "pageContent", "seoTitle", "seoDescription"],
+        "api::commercial-page.commercial-page": ["pageContent", "seoTitle", "seoDescription"],
+        "api::residential-page.residential-page": ["pageContent", "seoTitle", "seoDescription"],
+        "api::in-stock-specials-page.in-stock-specials-page": ["pageContent", "seoTitle", "seoDescription"],
+        "api::site-setting.site-setting": ["layoutContent"]
+      },
+      "mode": "overwrite"
+    },
+    "services": {
+      "source": "content.servicePages",
+      "uid": "api::service-page.service-page",
+      "matchBy": "slug",
+      "fields": ["pageContent", "seoTitle", "seoDescription"],
+      "mode": "overwrite"
+    },
+    "projects": {
+      "source": "content.projects.<type>",
+      "uid": "api::project.project",
+      "matchBy": ["type+slug", "type+listTitle/title (cards without a detail page)"],
+      "fields": ["title", "listTitle", "description", "image", "listImage", "badge", "details", "galleryPaths", "sortOrder", "showInListing", "hasDetailPage"],
+      "listingOnlyFields": ["listTitle", "listImage", "badge", "sortOrder", "showInListing", "hasDetailPage"],
+      "detailsMode": "merge-details",
+      "unmatchedCmsRows": "showInListing=false (rows not in the 30782f9 listing, e.g. project_test); nothing is deleted"
+    },
+    "closeout": {
+      "source": "content.closeout",
+      "uid": "api::closeout-product.closeout-product",
+      "matchBy": "slug",
+      "fields": ["clearance", "isNew", "detailContent"],
+      "mode": "overwrite",
+      "untouched": ["name", "specs", "tags", "image", "stockName", "sortOrder", "collections"]
+    },
+    "collections": {
+      "source": "content.collections",
+      "uid": "api::closeout-collection.closeout-collection",
+      "matchBy": "slug",
+      "fields": ["description"],
+      "mode": "overwrite"
+    },
+    "legal": {
+      "uid": "api::privacy-policy.privacy-policy",
+      "rule": "A heading-less, bullet-less block that directly follows a block with bullets becomes that block's closingParagraphs (30782f9 markup). Nothing else in legal pages changes."
+    }
+  }
+}

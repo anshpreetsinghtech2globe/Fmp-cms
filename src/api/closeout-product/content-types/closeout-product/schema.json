@@ -32,7 +32,9 @@
       "type": "media",
       "multiple": false,
       "required": false,
-      "allowedTypes": ["images"]
+      "allowedTypes": [
+        "images"
+      ]
     },
     "legacyImageUrl": {
       "type": "string"
@@ -56,6 +58,12 @@
       "relation": "manyToMany",
       "target": "api::closeout-collection.closeout-collection",
       "inversedBy": "products"
+    },
+    "clearance": {
+      "type": "boolean"
+    },
+    "isNew": {
+      "type": "boolean"
     }
   }
 }

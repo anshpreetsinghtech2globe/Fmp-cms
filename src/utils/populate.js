@@ -183,6 +183,7 @@ const privacyPolicyPopulate = {
     populate: {
       paragraphs: true,
       bullets: true,
+      closingParagraphs: true,
     },
   },
 };
@@ -193,6 +194,7 @@ const termsOfUsePopulate = {
     populate: {
       paragraphs: true,
       bullets: true,
+      closingParagraphs: true,
     },
   },
 };
@@ -272,6 +274,7 @@ const projectPopulate = {
   cover: true,
   cardImage: true,
   gallery: true,
+  galleryPaths: true,
   details: true,
 };
 

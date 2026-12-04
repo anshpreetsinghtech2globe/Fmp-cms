@@ -35,6 +35,10 @@
       "type": "component",
       "repeatable": false,
       "component": "project.quote-cta"
+    },
+    "pageContent": {
+      "type": "json",
+      "required": false
     }
   }
 }

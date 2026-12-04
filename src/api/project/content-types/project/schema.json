@@ -22,7 +22,10 @@
     },
     "type": {
       "type": "enumeration",
-      "enum": ["commercial", "residential"],
+      "enum": [
+        "commercial",
+        "residential"
+      ],
       "required": true,
       "default": "commercial"
     },
@@ -39,19 +42,25 @@
       "type": "media",
       "multiple": false,
       "required": false,
-      "allowedTypes": ["images"]
+      "allowedTypes": [
+        "images"
+      ]
     },
     "cardImage": {
       "type": "media",
       "multiple": false,
       "required": false,
-      "allowedTypes": ["images"]
+      "allowedTypes": [
+        "images"
+      ]
     },
     "gallery": {
       "type": "media",
       "multiple": true,
       "required": false,
-      "allowedTypes": ["images"]
+      "allowedTypes": [
+        "images"
+      ]
     },
     "details": {
       "type": "component",
@@ -79,6 +88,20 @@
           "visible": false
         }
       }
+    },
+    "galleryPaths": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.image-path"
+    },
+    "sortOrder": {
+      "type": "integer"
+    },
+    "showInListing": {
+      "type": "boolean"
+    },
+    "hasDetailPage": {
+      "type": "boolean"
     }
   }
 }

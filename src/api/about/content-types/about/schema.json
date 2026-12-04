@@ -55,6 +55,10 @@
       "type": "component",
       "repeatable": false,
       "component": "about.bottom-cta"
+    },
+    "pageContent": {
+      "type": "json",
+      "required": false
     }
   }
 }

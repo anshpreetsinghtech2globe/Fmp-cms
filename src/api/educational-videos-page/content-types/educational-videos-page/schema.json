@@ -1,0 +1,29 @@
+{
+  "kind": "singleType",
+  "collectionName": "educational_videos_pages",
+  "info": {
+    "singularName": "educational-videos-page",
+    "pluralName": "educational-videos-pages",
+    "displayName": "Educational Videos Page",
+    "description": "Educational videos page (/educational-videos). pageContent holds the 30782f9 section content."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "title": {
+      "type": "string",
+      "default": "Educational Videos"
+    },
+    "seoTitle": {
+      "type": "string"
+    },
+    "seoDescription": {
+      "type": "text"
+    },
+    "pageContent": {
+      "type": "json",
+      "required": false
+    }
+  }
+}

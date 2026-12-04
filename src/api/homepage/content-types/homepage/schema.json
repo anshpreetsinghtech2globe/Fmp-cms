@@ -123,6 +123,16 @@
     },
     "featuredProjects": {
       "type": "json"
+    },
+    "pageContent": {
+      "type": "json",
+      "required": false
+    },
+    "seoTitle": {
+      "type": "string"
+    },
+    "seoDescription": {
+      "type": "text"
     }
   }
 }

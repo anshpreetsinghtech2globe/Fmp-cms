@@ -86,6 +86,37 @@ async function setPublicPermissions(strapi, roleType, newPermissions) {
   }
 }
 
+/**
+ * Boot-time seeding is OFF unless explicitly requested, so a restart can never overwrite
+ * editor content (30782f9 content is loaded once with scripts/seed-30782f9.js instead).
+ *
+ * - CMS_BOOT_SEED=true            -> fill-if-empty seeds (fresh local installs only)
+ * - FORCE_MASTER_B_SYNC=true      -> full overwrite from repo seeds; additionally requires
+ *   MASTER_B_SYNC_CONFIRM=overwrite-<DATABASE_NAME>, otherwise it is refused.
+ */
+async function runBootSeeds(strapi) {
+  if (process.env.FORCE_MASTER_B_SYNC === "true") {
+    const dbName = process.env.DATABASE_NAME || "";
+    const expected = `overwrite-${dbName}`;
+    if (!dbName || process.env.MASTER_B_SYNC_CONFIRM !== expected) {
+      strapi.log.warn(
+        `[seed] FORCE_MASTER_B_SYNC refused: set MASTER_B_SYNC_CONFIRM=${expected} to overwrite this database.`,
+      );
+      return;
+    }
+    strapi.log.warn(`[seed] FORCE_MASTER_B_SYNC confirmed for database ${dbName}.`);
+    await syncMasterB(strapi);
+    return;
+  }
+
+  if (process.env.CMS_BOOT_SEED === "true") {
+    await seedContent(strapi);
+    return;
+  }
+
+  strapi.log.info("[seed] Boot seeds skipped (set CMS_BOOT_SEED=true to fill an empty database).");
+}
+
 module.exports = {
   register(/* { strapi } */) {},
 
@@ -114,14 +145,11 @@ module.exports = {
       "custom-bathroom-remodel-page": ["find"],
       "one-day-shower-remodel-page": ["find"],
       "bathroom-gallery-page": ["find"],
+      "educational-videos-page": ["find"],
     });
 
     try {
-      if (process.env.FORCE_MASTER_B_SYNC === "true") {
-        await syncMasterB(strapi);
-      } else {
-        await seedContent(strapi);
-      }
+      await runBootSeeds(strapi);
     } catch (error) {
       strapi.log.error(`[seed] Failed: ${error.message}`);
       if (error.details) {
