@@ -64,6 +64,11 @@
     },
     "isNew": {
       "type": "boolean"
+    },
+    "priceLines": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.price-line"
     }
   }
 }

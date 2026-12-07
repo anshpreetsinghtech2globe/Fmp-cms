@@ -1,0 +1,15 @@
+{
+  "collectionName": "components_shared_price_lines",
+  "info": {
+    "displayName": "Price Line",
+    "icon": "priceTag",
+    "description": "One price cell on an in-stock card, e.g. label 'Material', value '$5.99/sf'. Collection (slug) limits it to one section; empty = every section."
+  },
+  "options": {},
+  "attributes": {
+    "collection": { "type": "string" },
+    "label": { "type": "string" },
+    "value": { "type": "string", "required": true }
+  },
+  "config": {}
+}

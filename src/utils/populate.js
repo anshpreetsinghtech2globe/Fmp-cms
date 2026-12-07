@@ -336,6 +336,7 @@ const closeoutProductPopulate = {
   image: true,
   tags: true,
   collections: true,
+  priceLines: true,
 };
 
 module.exports = {
