@@ -6,7 +6,7 @@
  *
  *   node scripts/sync-wp-specials.js --target-db=<DATABASE_NAME> [--dry-run] [--only=products,hide,remove]
  *
- * - products: existing rows only get sortOrder, priceLines and (if different) collections; new rows
+ * - products: existing rows only get sortOrder, priceLines, (if different) collections and, only when the row is flagged updateImage, legacyImageUrl; new rows
  *   (10 products) are created with full data. Names/specs/images/tags/badges/blurbs of existing rows are untouched.
  * - hide:     unpublishes the Luxe Elite collection (reversible: publish it again). No products touched.
  * - remove:   unpublishes + unlinks Elkton Pine. Nothing is ever deleted.
@@ -96,6 +96,7 @@ async function syncProducts(strapi) {
     const diff = [];
     if ((doc.sortOrder ?? null) !== src.sortOrder) { data.sortOrder = src.sortOrder; diff.push("sortOrder"); }
     if (!isDeepStrictEqual(lines(doc.priceLines), wantLines)) { data.priceLines = wantLines; diff.push("priceLines"); }
+    if (src.updateImage && src.legacyImageUrl && doc.legacyImageUrl !== src.legacyImageUrl) { data.legacyImageUrl = src.legacyImageUrl; diff.push("legacyImageUrl"); }
     const haveCols = visibleSlugs((doc.collections || []).map((c) => c.slug));
     if (!isDeepStrictEqual(haveCols, visibleSlugs(src.collections))) {
       data.collections = { set: src.collections.map((s) => colId[s]) }; diff.push("collections");

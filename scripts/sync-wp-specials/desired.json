@@ -364,7 +364,7 @@
         "Waterproof",
         "7.69″ × 60″"
       ],
-      "legacyImageUrl": "/images/closeout/fawn.jpg",
+      "legacyImageUrl": "/images/closeout/fawn-momentum.jpg",
       "stockName": "Fawn",
       "detailHref": "/flooring/fawn",
       "collections": [
@@ -380,7 +380,8 @@
           "value": "Call for Pricing"
         }
       ],
-      "isNewProduct": false
+      "isNewProduct": false,
+      "updateImage": true
     },
     {
       "slug": "oat",
@@ -610,9 +611,7 @@
       "legacyImageUrl": "/images/closeout/wyndale.jpg",
       "stockName": "Wyndale",
       "detailHref": "/flooring/wyndale",
-      "collections": [
-        "20mil"
-      ],
+      "collections": [],
       "sortOrder": 180,
       "clearance": false,
       "isNew": false,
@@ -637,9 +636,7 @@
       "legacyImageUrl": "/images/closeout/stentson.jpg",
       "stockName": "Stentson",
       "detailHref": "/flooring/stentson",
-      "collections": [
-        "20mil"
-      ],
+      "collections": [],
       "sortOrder": 190,
       "clearance": false,
       "isNew": false,
@@ -692,7 +689,6 @@
       "stockName": "Oxford",
       "detailHref": "/flooring/oxford",
       "collections": [
-        "20mil",
         "clearance"
       ],
       "sortOrder": 210,
@@ -724,9 +720,7 @@
       "legacyImageUrl": "/images/closeout/avalon.jpg",
       "stockName": "Avalon",
       "detailHref": "/flooring/avalon",
-      "collections": [
-        "20mil"
-      ],
+      "collections": [],
       "sortOrder": 220,
       "clearance": true,
       "isNew": false,
@@ -752,7 +746,6 @@
       "stockName": "Canyon Lake",
       "detailHref": "/flooring/canyon-lake",
       "collections": [
-        "20mil",
         "clearance"
       ],
       "sortOrder": 230,
@@ -785,7 +778,6 @@
       "stockName": "Foxridge",
       "detailHref": "/flooring/foxridge",
       "collections": [
-        "20mil",
         "clearance"
       ],
       "sortOrder": 240,
@@ -818,7 +810,6 @@
       "stockName": "Drifter",
       "detailHref": "/flooring/drifter",
       "collections": [
-        "20mil",
         "clearance"
       ],
       "sortOrder": 250,
@@ -851,7 +842,6 @@
       "stockName": "Sinoper",
       "detailHref": "/flooring/sinoper",
       "collections": [
-        "20mil",
         "clearance"
       ],
       "sortOrder": 260,
@@ -884,7 +874,6 @@
       "stockName": "Sunshine",
       "detailHref": "/flooring/sunshine",
       "collections": [
-        "20mil",
         "clearance"
       ],
       "sortOrder": 270,
@@ -938,8 +927,7 @@
       "stockName": "Caramel",
       "detailHref": "/flooring/caramel",
       "collections": [
-        "22mil-elite",
-        "22mil-wide"
+        "22mil-elite"
       ],
       "sortOrder": 310,
       "clearance": false,
@@ -1574,7 +1562,6 @@
       "stockName": "Woodlake Oak",
       "detailHref": "/flooring/woodlake-oak",
       "collections": [
-        "laminate",
         "clearance"
       ],
       "sortOrder": 470,
@@ -1756,9 +1743,7 @@
       "legacyImageUrl": "/images/closeout/manresa.jpg",
       "stockName": "Manresa",
       "detailHref": "/flooring/manresa",
-      "collections": [
-        "hardwood"
-      ],
+      "collections": [],
       "sortOrder": 530,
       "clearance": false,
       "isNew": true,
@@ -1820,9 +1805,7 @@
       "legacyImageUrl": "/images/closeout/castellon.jpg",
       "stockName": "Castellon",
       "detailHref": "/flooring/castellon",
-      "collections": [
-        "hardwood"
-      ],
+      "collections": [],
       "sortOrder": 550,
       "clearance": false,
       "isNew": true,
@@ -1852,9 +1835,7 @@
       "legacyImageUrl": "/images/closeout/lehigh.png",
       "stockName": "Lehigh",
       "detailHref": "/flooring/lehigh",
-      "collections": [
-        "hardwood"
-      ],
+      "collections": [],
       "sortOrder": 560,
       "clearance": false,
       "isNew": true,
@@ -1884,9 +1865,7 @@
       "legacyImageUrl": "/images/closeout/shenandoah.png",
       "stockName": "Shenandoah",
       "detailHref": "/flooring/shenandoah",
-      "collections": [
-        "hardwood"
-      ],
+      "collections": [],
       "sortOrder": 570,
       "clearance": false,
       "isNew": true,
@@ -1916,9 +1895,7 @@
       "legacyImageUrl": "/images/closeout/cumberland.png",
       "stockName": "Cumberland",
       "detailHref": "/flooring/cumberland",
-      "collections": [
-        "hardwood"
-      ],
+      "collections": [],
       "sortOrder": 580,
       "clearance": false,
       "isNew": true,
@@ -1948,9 +1925,7 @@
       "legacyImageUrl": "/images/closeout/piedmont.png",
       "stockName": "Piedmont",
       "detailHref": "/flooring/piedmont",
-      "collections": [
-        "hardwood"
-      ],
+      "collections": [],
       "sortOrder": 590,
       "clearance": false,
       "isNew": true,
@@ -2050,23 +2025,13 @@
       "Marigold",
       "Reed",
       "Equinox",
-      "Wyndale",
-      "Stentson",
-      "Spree",
-      "Oxford",
-      "Avalon",
-      "Canyon Lake",
-      "Foxridge",
-      "Drifter",
-      "Sinoper",
-      "Sunshine"
+      "Spree"
     ],
     "22mil-wide": [
       "Bloomington Oak",
       "Renwick Oak",
       "Seville Oak",
-      "Jolene Oak",
-      "Caramel"
+      "Jolene Oak"
     ],
     "28mil": [
       "Chestnut",
@@ -2086,7 +2051,6 @@
       "Natural Oak",
       "Pinnate Oak",
       "High Grove Oak",
-      "Woodlake Oak",
       "Platinum Oak White",
       "Willow Oak"
     ],
@@ -2094,13 +2058,7 @@
       "Alpine",
       "Nova",
       "Equinox White Oak",
-      "Manresa",
-      "Willow Mist",
-      "Castellon",
-      "Lehigh",
-      "Shenandoah",
-      "Cumberland",
-      "Piedmont"
+      "Willow Mist"
     ],
     "clearance": [
       "Kyoto",
