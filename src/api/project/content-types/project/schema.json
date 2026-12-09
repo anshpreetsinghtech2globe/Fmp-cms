@@ -32,6 +32,9 @@
     "listTitle": {
       "type": "string"
     },
+    "imageAlt": {
+      "type": "string"
+    },
     "description": {
       "type": "text"
     },
